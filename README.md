@@ -1,6 +1,6 @@
 # Lucid Theme for Discord
 
-A glassmorphism (frosted glass) CSS theme for [Legcord](https://github.com/Legcord/Legcord), inspired by the [Lucid theme for Spicetify](https://github.com/sancopanco/spicetify-lucid).
+A glassmorphism (frosted glass) CSS theme for [Legcord](https://github.com/Legcord/Legcord), inspired by the [Lucid theme for Spicetify](https://github.com/sanoojes/Spicetify-Lucid).
 
 ![Discord](https://img.shields.io/badge/Discord-Theme-5865F2?style=flat&logo=discord&logoColor=white)
 
