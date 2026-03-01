@@ -1,0 +1,750 @@
+/**
+ * Lucid Theme for Legcord (Discord)
+ * Inspired by Spicetify Lucid - Glassmorphism Design
+ *
+ * Installation:
+ *   Copy this file to ~/.config/legcord/userAssets/
+ *   Or load via Vencord/Quick CSS
+ */
+
+/* ============================================
+   ROOT VARIABLES
+   ============================================ */
+:root {
+    /* -- Accent Colors -- */
+    --lucid-accent: #4cb3ff;
+    --lucid-accent-rgb: 76, 179, 255;
+    --lucid-accent-hover: #6ec3ff;
+
+    /* -- Surface Colors (RGB triplets) -- */
+    --lucid-surface: 15, 20, 30;
+    --lucid-surface-1: 20, 28, 40;
+    --lucid-surface-2: 28, 36, 50;
+
+    /* -- Text Colors -- */
+    --lucid-text: 220, 225, 235;
+    --lucid-text-muted: 140, 150, 170;
+
+    /* -- Panel Transparency (unified) -- */
+    --lucid-panel-alpha: 0.15;
+
+    /* -- Border -- */
+    --lucid-border: 1px solid rgba(var(--lucid-text), 0.08);
+
+    /* -- Border Radius -- */
+    --lucid-br-sm: 4px;
+    --lucid-br: 8px;
+    --lucid-br-md: 12px;
+    --lucid-br-lg: 16px;
+    --lucid-br-xl: 24px;
+
+    /* -- Blur Values -- */
+    --lucid-blur-heavy: blur(32px) saturate(1.5) brightness(0.7);
+    --lucid-blur-medium: blur(22px) saturate(1.5);
+    --lucid-blur-light: blur(12px) saturate(1.4);
+
+    /* -- Transition -- */
+    --lucid-transition: all 225ms ease-in-out;
+
+    /* -- Background Image --
+     * Options:
+     *   - Local:  url(legcord://local/wallpaper.png)
+     *   - Web:    url(https://example.com/image.jpg)
+     */
+    --lucid-bg-image: url(legcord://local/wallpaper.png);
+    --lucid-bg-blur: 12px;
+    --lucid-bg-brightness: 0.55;
+    --lucid-bg-saturate: 0.8;
+}
+
+/* ============================================
+   DISCORD VARIABLE OVERRIDES
+   ============================================ */
+.theme-dark,
+.theme-light {
+    /* All layout backgrounds: fully transparent */
+    --background-primary: transparent !important;
+    --background-secondary: transparent !important;
+    --background-secondary-alt: transparent !important;
+    --background-tertiary: transparent !important;
+    --background-floating: rgba(var(--lucid-surface), 0.5) !important;
+    --background-accent: var(--lucid-accent) !important;
+    --bg-overlay-1: transparent !important;
+    --bg-overlay-2: transparent !important;
+    --bg-overlay-3: transparent !important;
+    --bg-overlay-chat: transparent !important;
+    --bg-base-primary: transparent !important;
+    --bg-base-secondary: transparent !important;
+    --bg-base-tertiary: transparent !important;
+    --bg-mod-faint: rgba(var(--lucid-text), 0.03) !important;
+    --bg-mod-subtle: rgba(var(--lucid-text), 0.06) !important;
+    --bg-mod-strong: rgba(var(--lucid-text), 0.1) !important;
+    --bg-surface-overlay: rgba(var(--lucid-surface), 0.5) !important;
+    --home-background: transparent !important;
+
+    --background-modifier-hover: rgba(var(--lucid-text), 0.06) !important;
+    --background-modifier-active: rgba(var(--lucid-text), 0.1) !important;
+    --background-modifier-selected: rgba(var(--lucid-accent-rgb), 0.15) !important;
+    --background-modifier-accent: rgba(var(--lucid-text), 0.06) !important;
+
+    --channeltextarea-background: rgba(var(--lucid-surface), 0.3) !important;
+    --modal-background: rgba(var(--lucid-surface), 0.5) !important;
+    --deprecated-card-bg: rgba(var(--lucid-surface), 0.2) !important;
+    --input-background: rgba(var(--lucid-surface), 0.3) !important;
+    --activity-card-background: rgba(var(--lucid-surface), 0.2) !important;
+    --profile-body-background-color: rgba(var(--lucid-surface), 0.4) !important;
+
+    --text-normal: rgb(var(--lucid-text)) !important;
+    --text-muted: rgb(var(--lucid-text-muted)) !important;
+    --header-primary: rgb(var(--lucid-text)) !important;
+    --header-secondary: rgb(var(--lucid-text-muted)) !important;
+    --interactive-normal: rgb(var(--lucid-text-muted)) !important;
+    --interactive-hover: rgb(var(--lucid-text)) !important;
+    --interactive-active: rgb(255, 255, 255) !important;
+
+    --brand-500: var(--lucid-accent) !important;
+    --brand-560: var(--lucid-accent-hover) !important;
+
+    --scrollbar-thin-thumb: rgba(var(--lucid-text), 0.1) !important;
+    --scrollbar-auto-thumb: rgba(var(--lucid-text), 0.15) !important;
+    --scrollbar-auto-track: transparent !important;
+}
+
+/* ============================================
+   BACKGROUND IMAGE
+   ============================================ */
+body {
+    background: rgb(8, 12, 22) !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    z-index: -1;
+    background: var(--lucid-bg-image) center/cover no-repeat fixed;
+    filter:
+        blur(var(--lucid-bg-blur))
+        brightness(var(--lucid-bg-brightness))
+        saturate(var(--lucid-bg-saturate));
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        135deg,
+        rgba(8, 12, 22, 0.3) 0%,
+        rgba(12, 18, 32, 0.15) 50%,
+        rgba(8, 14, 26, 0.3) 100%
+    );
+    pointer-events: none;
+}
+
+/* ============================================
+   NUCLEAR TRANSPARENCY
+   Kill every solid background in every layout
+   container between body and the UI panels.
+   ============================================ */
+#app-mount {
+    position: relative;
+    z-index: 1;
+}
+
+#app-mount,
+[class*="appAsidePanelWrapper_"],
+[class*="notAppAsidePanel_"],
+[class*="app_"],
+[class*="bg_"],
+[class*="layers_"],
+[class*="layer_"],
+[class*="baseLayer_"],
+[class*="base_"],
+[class*="content_"],
+[class*="chat_"],
+[class*="chatContent_"],
+[class*="scroller_"],
+[class*="scrollerBase_"],
+[class*="scrollerContent_"],
+[class*="messagesWrapper_"],
+[class*="form_"],
+[class*="uploadArea_"],
+[class*="pageWrapper_"],
+[class*="homeContainer_"],
+[class*="libraryWrapper_"],
+[class*="applicationStore_"],
+[class*="directoryContainer_"],
+[class*="wrapper_"][class*="guilds_"],
+[class*="scroller_"][class*="guilds_"],
+[class*="privateChannels_"],
+[class*="membersWrap_"],
+[class*="peopleColumn_"],
+[class*="peopleList_"],
+main[class*="container_"],
+[class*="peopleListContent_"],
+[class*="tabBody_"],
+[class*="peopleTab_"],
+[class*="tabBar_"],
+[class*="toolbar_"],
+[class*="friendsTableHeader_"],
+[class*="headerBar_"],
+[class*="nowPlayingColumn_"],
+[class*="nowPlayingColumn_"] *,
+[class*="panel_"][class*="activityPanel_"],
+[class*="itemCard_"],
+[class*="nowPlayingCard_"],
+[class*="noActivity_"],
+[class*="emptyCard_"],
+[class*="peopleListItem_"],
+[class*="activityItem_"],
+[class*="memberListItem_"],
+[class*="membersWrap_"] > *,
+[class*="members_"],
+[class*="membersGroup_"],
+[class*="channelList_"],
+[class*="sidebar_"] [class*="container_"],
+[class*="sidebar_"] [class*="scroller_"],
+[class*="searchResultsWrap_"],
+/* Friends tab / People column */
+[class*="peopleColumn_"] *,
+[class*="peopleList_"] *,
+/* Active Now / Now Playing sidebar (DMs) */
+.refresh-active-now,
+[class*="nowPlayingColumn_"] [class*="container_"],
+[class*="nowPlayingColumn_"] [class*="outer_"],
+[class*="nowPlayingColumn_"] [class*="wrapper_"],
+/* Members sidebar containers */
+[class*="membersWrap_"] [class*="container_"],
+[class*="membersWrap_"] [class*="scroller_"],
+/* Themed containers & DM/Friends main area */
+[class*="container_"][class*="themed_"],
+[class*="item_"][class*="themed_"],
+[class*="addFriend_"],
+[class*="sectionDivider_"],
+[class*="memberCount_"],
+[class*="membersWrap_"] [class*="header_"],
+[class*="topicsPill"],
+[class*="bgScale_"],
+/* DM Profile Panel (right side) */
+[class*="profilePanel_"],
+[class*="profilePanel_"] [class*="body_"],
+[class*="profilePanel_"] [class*="scroller_"],
+[class*="profilePanel_"] [class*="userInfoSection_"],
+[class*="profilePanel_"] [class*="section_"],
+[class*="profilePanel_"] [class*="root_"],
+[class*="profilePanelScroller_"],
+[class*="userPanelOuter_"],
+[class*="userPanelInner_"],
+[class*="panelContent_"],
+.user-profile-sidebar,
+[class*="outer_"].user-profile-sidebar,
+[class*="outer_"][class*="user-profile-sidebar"],
+/* Chat input area themed background */
+[class*="themedBackground_"],
+[class*="scrollableContainer_"][class*="themedBackground_"] {
+    background: transparent !important;
+}
+
+/* ============================================
+   TITLEBAR
+   ============================================ */
+[class*="titleBar"] {
+    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+}
+
+/* ============================================
+   SERVER LIST (Left)
+   ============================================ */
+nav[class*="guilds"] {
+    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+    border-right: var(--lucid-border) !important;
+}
+
+[class*="guilds"] [class*="listItem"] [class*="wrapper"] {
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="guilds"] [class*="listItem"] [class*="wrapper"]:hover {
+    transform: scale(1.05);
+}
+
+[class*="pill"] [class*="item"][style*="opacity: 1"] {
+    background-color: var(--lucid-accent) !important;
+}
+
+/* ============================================
+   CHANNEL SIDEBAR
+   ============================================ */
+[class*="sidebar_"] {
+    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+    border-right: var(--lucid-border) !important;
+}
+
+[class*="sidebar_"]::after {
+    background: transparent !important;
+    display: none !important;
+}
+
+[class*="channel_"] [class*="link_"],
+[class*="containerDefault_"] [class*="link_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+    margin: 1px 8px !important;
+}
+
+[class*="channel_"] [class*="link_"]:hover,
+[class*="containerDefault_"] [class*="link_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+[class*="modeSelected"] [class*="link_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.12) !important;
+    border: 1px solid rgba(var(--lucid-accent-rgb), 0.15) !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] {
+    border-radius: var(--lucid-br) !important;
+    margin: 1px 8px !important;
+}
+
+/* ============================================
+   MAIN CHAT AREA
+   ============================================ */
+/* Keep chat transparent - blur comes from panels */
+
+[class*="message_"][class*="cozyMessage_"]:hover {
+    background: rgba(var(--lucid-text), 0.03) !important;
+    border-radius: var(--lucid-br) !important;
+}
+
+/* Chat input area outer container */
+[class*="channelTextArea_"],
+[class*="themedBackground_"],
+[class*="scrollableContainer_"][class*="themedBackground_"],
+div[class*="scrollableContainer_"][class*="themedBackground_"],
+[class*="form_"] [class*="themedBackground_"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    --themed-background: transparent !important;
+}
+
+/* Remove Discord's default outlines/borders on chat area */
+[class*="channelTextArea_"],
+[class*="chatContent_"],
+[class*="form_"][class*="formWithLoaded"] {
+    outline: none !important;
+    border: none !important;
+}
+
+/* Topics/Summary pill bar */
+[class*="topicsPill"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br) !important;
+}
+
+/* Remove gradient overlays between chat and input */
+[class*="chatTypingGradient"],
+[class*="chatGradientBase_"] {
+    background: transparent !important;
+    display: none !important;
+}
+
+/* Chat input box */
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+    background: rgba(var(--lucid-surface), 0.25) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+    backdrop-filter: blur(16px) saturate(1.3) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within {
+    border-color: rgba(var(--lucid-accent-rgb), 0.4) !important;
+}
+
+/* ============================================
+   MEMBERS SIDEBAR (Right)
+   ============================================ */
+[class*="membersWrap_"] {
+    background: transparent !important;
+    border-left: var(--lucid-border) !important;
+}
+
+/* Parent container of membersWrap */
+[class*="container_"]:has(> [class*="membersWrap_"]) {
+    background: transparent !important;
+}
+
+[class*="member_"] [class*="content_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+/* ============================================
+   FRIENDS TAB & DM AREA
+   ============================================ */
+[class*="peopleListItem_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="peopleListItem_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+[class*="activityItem_"]:hover,
+[class*="memberListItem_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+/* ============================================
+   ACTIVE NOW / NOW PLAYING SIDEBAR (DM Right)
+   ============================================ */
+[class*="nowPlayingColumn_"] {
+    background: transparent !important;
+}
+
+/* ============================================
+   USER PANEL (Bottom Left)
+   ============================================ */
+[class*="panels_"] {
+    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+    border-top: var(--lucid-border) !important;
+}
+
+[class*="container_"][class*="yourAccount_"] {
+    background: transparent !important;
+}
+
+[class*="container_"][class*="rtcConnectionStatus_"] {
+    background: rgba(var(--lucid-surface), 0.2) !important;
+    border-radius: var(--lucid-br) !important;
+    border: var(--lucid-border) !important;
+}
+
+/* ============================================
+   CONTEXT MENUS & POPUPS
+   ============================================ */
+[class*="menu_"],
+[class*="contextMenu"] {
+    background: rgba(var(--lucid-surface), 0.7) !important;
+    backdrop-filter: var(--lucid-blur-medium) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-medium) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+[class*="menu_"] [class*="item_"] {
+    border-radius: var(--lucid-br-sm) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="menu_"] [class*="item_"]:hover {
+    background: rgba(var(--lucid-accent-rgb), 0.15) !important;
+}
+
+/* ============================================
+   MODALS & DIALOGS
+   ============================================ */
+[class*="modal_"],
+[class*="root_"][class*="fullscreenOnMobile_"],
+[class*="layer_"] [class*="focusLock_"] {
+    border-radius: var(--lucid-br-lg) !important;
+    overflow: hidden;
+}
+
+[class*="modal_"] [class*="content_"],
+[class*="modalContent_"] {
+    background: rgba(var(--lucid-surface), 0.65) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+}
+
+[class*="backdrop_"] {
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ============================================
+   SETTINGS PANEL
+   ============================================ */
+[class*="standardSidebarView_"],
+[class*="contentRegion_"],
+[class*="sidebarRegion_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+}
+
+[class*="sidebarRegion_"] {
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+}
+
+[class*="contentRegion_"] [class*="contentColumn_"] {
+    backdrop-filter: var(--lucid-blur-light) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-light) !important;
+}
+
+[class*="side_"] [class*="item_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="side_"] [class*="selected_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.15) !important;
+}
+
+/* ============================================
+   TOOLTIPS
+   ============================================ */
+[class*="tooltip_"] {
+    background: rgba(var(--lucid-surface), 0.8) !important;
+    backdrop-filter: blur(16px) saturate(1.4) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ============================================
+   POPOUTS (User profiles)
+   ============================================ */
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"] {
+    background: rgba(var(--lucid-surface), 0.65) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-lg) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+[class*="button_"][class*="lookFilled_"][class*="colorBrand_"] {
+    background: var(--lucid-accent) !important;
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+    border: none !important;
+}
+
+[class*="button_"][class*="lookFilled_"][class*="colorBrand_"]:hover {
+    background: var(--lucid-accent-hover) !important;
+    transform: scale(0.98);
+}
+
+[class*="button_"][class*="lookOutlined_"] {
+    border: 1px solid rgba(var(--lucid-text), 0.2) !important;
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="button_"][class*="lookOutlined_"]:hover {
+    border-color: rgba(var(--lucid-text), 0.4) !important;
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+/* ============================================
+   SEARCH BAR
+   ============================================ */
+[class*="searchBar_"] {
+    background: rgba(var(--lucid-surface), 0.2) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-xl) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="searchBar_"]:focus-within {
+    border-color: rgba(var(--lucid-accent-rgb), 0.4) !important;
+}
+
+/* ============================================
+   AUTOCOMPLETE & PICKERS
+   ============================================ */
+[class*="autocomplete_"] {
+    background: rgba(var(--lucid-surface), 0.75) !important;
+    backdrop-filter: var(--lucid-blur-medium) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-medium) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+}
+
+[class*="emojiPicker_"],
+[class*="contentWrapper_"][class*="picker_"] {
+    background: rgba(var(--lucid-surface), 0.7) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-lg) !important;
+}
+
+/* ============================================
+   EMBEDS & CARDS
+   ============================================ */
+[class*="embedWrapper_"],
+article[class*="embed_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[class*="embedWrapper_"][style*="border-color"] {
+    border-left-width: 3px !important;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+code.inline {
+    background: rgba(var(--lucid-surface), 0.5) !important;
+    border-radius: var(--lucid-br-sm) !important;
+    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
+}
+
+[class*="codeBlockContent_"],
+[class*="markup_"] pre {
+    background: rgba(var(--lucid-surface), 0.45) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br) !important;
+}
+
+/* ============================================
+   REACTIONS
+   ============================================ */
+[class*="reaction_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="reaction_"]:hover {
+    background: rgba(var(--lucid-text), 0.1) !important;
+    border-color: rgba(var(--lucid-text), 0.15) !important;
+}
+
+[class*="reaction_"][class*="reactionMe_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.12) !important;
+    border-color: rgba(var(--lucid-accent-rgb), 0.3) !important;
+}
+
+/* ============================================
+   SCROLLBARS
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(var(--lucid-text), 0.12) !important;
+    border-radius: 3px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--lucid-text), 0.2) !important;
+}
+
+/* ============================================
+   THREAD SIDEBAR
+   ============================================ */
+[class*="container_"][class*="threadSidebarOpen_"],
+[class*="chatLayerWrapper_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+    border-left: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+    margin: 4px !important;
+}
+
+/* ============================================
+   TOASTS / NOTIFICATIONS
+   ============================================ */
+[class*="toast_"] {
+    background: rgba(var(--lucid-surface), 0.75) !important;
+    backdrop-filter: blur(16px) saturate(1.5) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.5) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ============================================
+   CALL / VOICE
+   ============================================ */
+[class*="wrapper_"][class*="callContainer_"] {
+    background: rgba(var(--lucid-surface), 0.5) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+}
+
+/* ============================================
+   FORUM / THREAD CARDS
+   ============================================ */
+[class*="container_"][class*="clickable_"][class*="cardBase_"] {
+    background: rgba(var(--lucid-surface), 0.25) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br-md) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="container_"][class*="clickable_"][class*="cardBase_"]:hover {
+    background: rgba(var(--lucid-surface), 0.4) !important;
+    border-color: rgba(var(--lucid-text), 0.2) !important;
+}
+
+/* ============================================
+   MISC
+   ============================================ */
+
+/* Unread bar */
+[class*="unreadBar_"] {
+    background: var(--lucid-accent) !important;
+    border-radius: 0 0 var(--lucid-br) var(--lucid-br) !important;
+}
+
+[class*="divider_"][class*="isUnread_"] {
+    --divider-color: var(--lucid-accent) !important;
+}
+
+/* Typing indicator */
+[class*="typing_"] {
+    background: transparent !important;
+}
+
+/* Online status */
+[class*="pointerEvents_"] rect[fill="#23a559"] {
+    fill: #43d67c !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes lucid-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+[class*="userPopoutOuter_"],
+[class*="menu_"] {
+    animation: lucid-fade-in 200ms ease-out !important;
+}
