@@ -21,7 +21,7 @@ A glassmorphism (frosted glass) CSS theme for [Legcord](https://github.com/Legco
 Legcord's data folder is `~/.config/legcord/` on Linux and `%APPDATA%\legcord\` on Windows. The steps below use the Linux path; on Windows, use the same subfolders.
 
 1. Copy `lucid-discord.css` to `~/.config/legcord/themes/`
-2. Place your wallpaper image as `wallpaper.png` in `~/.config/legcord/userAssets/`
+2. Copy the included [`wallpaper.png`](wallpaper.png) to `~/.config/legcord/userAssets/`, or use your own image with the same name
 3. Restart Legcord. It imports the file into its own folder (`themes/Lucid-BD/`) and removes the loose copy
 4. Enable **Lucid** in Legcord's theme settings (imported themes start disabled)
 
@@ -56,4 +56,4 @@ To use an online image instead of a local file, change the background variable:
 
 ## License
 
-MIT
+MIT, except for `wallpaper.png`: it is an example wallpaper, a screenshot from Cyberpunk 2077. The game content belongs to CD PROJEKT RED.
