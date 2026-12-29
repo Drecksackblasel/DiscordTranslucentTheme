@@ -1,10 +1,10 @@
 /**
- * Lucid Theme for Legcord (Discord)
- * Inspired by Spicetify Lucid - Glassmorphism Design
+ * @name Lucid
+ * @description Glassmorphism theme for Legcord (Discord), inspired by Spicetify Lucid
+ * @version 1.1.0
+ * @author Drecksackblasel
  *
- * Installation:
- *   Copy this file to ~/.config/legcord/userAssets/
- *   Or load via Vencord/Quick CSS
+ * Installation: see README.md
  */
 
 /* ============================================
@@ -62,49 +62,68 @@
    ============================================ */
 .theme-dark,
 .theme-light {
-    /* All layout backgrounds: fully transparent */
-    --background-primary: transparent !important;
-    --background-secondary: transparent !important;
+    /* Layout backgrounds: fully transparent */
+    --background-base-low: transparent !important;
+    --background-base-lower: transparent !important;
+    --background-base-lowest: transparent !important;
     --background-secondary-alt: transparent !important;
-    --background-tertiary: transparent !important;
-    --background-floating: rgba(var(--lucid-surface), 0.5) !important;
-    --background-accent: var(--lucid-accent) !important;
-    --bg-overlay-1: transparent !important;
-    --bg-overlay-2: transparent !important;
-    --bg-overlay-3: transparent !important;
-    --bg-overlay-chat: transparent !important;
-    --bg-base-primary: transparent !important;
-    --bg-base-secondary: transparent !important;
-    --bg-base-tertiary: transparent !important;
-    --bg-mod-faint: rgba(var(--lucid-text), 0.03) !important;
-    --bg-mod-subtle: rgba(var(--lucid-text), 0.06) !important;
-    --bg-mod-strong: rgba(var(--lucid-text), 0.1) !important;
-    --bg-surface-overlay: rgba(var(--lucid-surface), 0.5) !important;
     --home-background: transparent !important;
+    --background-gradient-chat: transparent !important;
+    --background-gradient-app-frame: transparent !important;
+    --background-gradient-low: transparent !important;
+    --background-gradient-lower: transparent !important;
+    --background-gradient-lowest: transparent !important;
 
-    --background-modifier-hover: rgba(var(--lucid-text), 0.06) !important;
+    /* Raised surfaces: cards, menus, popouts, modals */
+    --background-surface-high: rgba(var(--lucid-surface), 0.5) !important;
+    --background-surface-higher: rgba(var(--lucid-surface), 0.6) !important;
+    --background-surface-highest: rgba(var(--lucid-surface), 0.7) !important;
+    --background-gradient-high: rgba(var(--lucid-surface), 0.5) !important;
+    --card-background-default: rgba(var(--lucid-surface), 0.2) !important;
+    --modal-background: rgba(var(--lucid-surface), 0.65) !important;
+
+    /* Hover / active / selected states */
+    --background-mod-muted: rgba(var(--lucid-text), 0.03) !important;
+    --background-mod-subtle: rgba(var(--lucid-text), 0.06) !important;
+    --background-mod-normal: rgba(var(--lucid-text), 0.08) !important;
+    --background-mod-strong: rgba(var(--lucid-text), 0.1) !important;
     --background-modifier-active: rgba(var(--lucid-text), 0.1) !important;
-    --background-modifier-selected: rgba(var(--lucid-accent-rgb), 0.15) !important;
-    --background-modifier-accent: rgba(var(--lucid-text), 0.06) !important;
+    --interactive-background-hover: rgba(var(--lucid-text), 0.06) !important;
+    --interactive-background-active: rgba(var(--lucid-text), 0.1) !important;
+    --interactive-background-selected: rgba(var(--lucid-accent-rgb), 0.15) !important;
 
+    /* Inputs */
     --channeltextarea-background: rgba(var(--lucid-surface), 0.3) !important;
-    --modal-background: rgba(var(--lucid-surface), 0.5) !important;
-    --deprecated-card-bg: rgba(var(--lucid-surface), 0.2) !important;
-    --input-background: rgba(var(--lucid-surface), 0.3) !important;
-    --activity-card-background: rgba(var(--lucid-surface), 0.2) !important;
-    --profile-body-background-color: rgba(var(--lucid-surface), 0.4) !important;
+    --input-background-default: rgba(var(--lucid-surface), 0.3) !important;
 
-    --text-normal: rgb(var(--lucid-text)) !important;
+    /* Borders */
+    --border-muted: rgba(var(--lucid-text), 0.04) !important;
+    --border-subtle: rgba(var(--lucid-text), 0.08) !important;
+    --app-frame-border: rgba(var(--lucid-text), 0.08) !important;
+
+    /* Text & icons */
+    --text-default: rgb(var(--lucid-text)) !important;
+    --text-strong: rgb(var(--lucid-text)) !important;
+    --text-subtle: rgb(var(--lucid-text-muted)) !important;
     --text-muted: rgb(var(--lucid-text-muted)) !important;
-    --header-primary: rgb(var(--lucid-text)) !important;
-    --header-secondary: rgb(var(--lucid-text-muted)) !important;
+    --icon-default: rgb(var(--lucid-text)) !important;
+    --icon-subtle: rgb(var(--lucid-text-muted)) !important;
+    --icon-muted: rgb(var(--lucid-text-muted)) !important;
+    --channels-default: rgb(var(--lucid-text-muted)) !important;
     --interactive-normal: rgb(var(--lucid-text-muted)) !important;
-    --interactive-hover: rgb(var(--lucid-text)) !important;
-    --interactive-active: rgb(255, 255, 255) !important;
+    --interactive-text-default: rgb(var(--lucid-text-muted)) !important;
+    --interactive-text-hover: rgb(var(--lucid-text)) !important;
+    --interactive-text-active: rgb(255, 255, 255) !important;
 
+    /* Accent */
     --brand-500: var(--lucid-accent) !important;
     --brand-560: var(--lucid-accent-hover) !important;
+    --background-accent: var(--lucid-accent) !important;
+    --background-brand: var(--lucid-accent) !important;
+    --control-primary-background-default: var(--lucid-accent) !important;
+    --control-primary-background-hover: var(--lucid-accent-hover) !important;
 
+    /* Scrollbars */
     --scrollbar-thin-thumb: rgba(var(--lucid-text), 0.1) !important;
     --scrollbar-auto-thumb: rgba(var(--lucid-text), 0.15) !important;
     --scrollbar-auto-track: transparent !important;
@@ -147,169 +166,191 @@ body::after {
 }
 
 /* ============================================
-   NUCLEAR TRANSPARENCY
-   Kill every solid background in every layout
-   container between body and the UI panels.
+   LAYOUT TRANSPARENCY
+   Only the containers between body and the UI
+   panels that paint their own background.
+   Everything else is handled by the variables.
    ============================================ */
 #app-mount {
     position: relative;
     z-index: 1;
 }
 
+/* App frame */
 #app-mount,
-[class*="appAsidePanelWrapper_"],
-[class*="notAppAsidePanel_"],
-[class*="app_"],
-[class*="bg_"],
-[class*="layers_"],
-[class*="layer_"],
+[class^="app_"],
+[class*=" app_"],
+[class^="bg_"],
+[class*=" bg_"],
+[class*="layers_"] > [class*="layer_"],
 [class*="baseLayer_"],
-[class*="base_"],
-[class*="content_"],
-[class*="chat_"],
-[class*="chatContent_"],
-[class*="scroller_"],
-[class*="scrollerBase_"],
-[class*="scrollerContent_"],
-[class*="messagesWrapper_"],
-[class*="form_"],
-[class*="uploadArea_"],
-[class*="pageWrapper_"],
-[class*="homeContainer_"],
-[class*="libraryWrapper_"],
-[class*="applicationStore_"],
-[class*="directoryContainer_"],
-[class*="wrapper_"][class*="guilds_"],
-[class*="scroller_"][class*="guilds_"],
+
+/* Channel list column */
 [class*="privateChannels_"],
-[class*="membersWrap_"],
-[class*="peopleColumn_"],
-[class*="peopleList_"],
-main[class*="container_"],
-[class*="peopleListContent_"],
-[class*="tabBody_"],
-[class*="peopleTab_"],
-[class*="tabBar_"],
-[class*="toolbar_"],
-[class*="friendsTableHeader_"],
-[class*="headerBar_"],
-[class*="nowPlayingColumn_"],
-[class*="nowPlayingColumn_"] *,
-[class*="panel_"][class*="activityPanel_"],
-[class*="itemCard_"],
-[class*="nowPlayingCard_"],
-[class*="noActivity_"],
-[class*="emptyCard_"],
-[class*="peopleListItem_"],
-[class*="activityItem_"],
-[class*="memberListItem_"],
-[class*="membersWrap_"] > *,
-[class*="members_"],
-[class*="membersGroup_"],
-[class*="channelList_"],
-[class*="sidebar_"] [class*="container_"],
-[class*="sidebar_"] [class*="scroller_"],
-[class*="searchResultsWrap_"],
-/* Friends tab / People column */
-[class*="peopleColumn_"] *,
-[class*="peopleList_"] *,
-/* Active Now / Now Playing sidebar (DMs) */
-.refresh-active-now,
-[class*="nowPlayingColumn_"] [class*="container_"],
-[class*="nowPlayingColumn_"] [class*="outer_"],
-[class*="nowPlayingColumn_"] [class*="wrapper_"],
-/* Members sidebar containers */
-[class*="membersWrap_"] [class*="container_"],
-[class*="membersWrap_"] [class*="scroller_"],
-/* Themed containers & DM/Friends main area */
+
+/* Header bar above chat / friends */
 [class*="container_"][class*="themed_"],
-[class*="item_"][class*="themed_"],
-[class*="addFriend_"],
-[class*="sectionDivider_"],
-[class*="memberCount_"],
-[class*="membersWrap_"] [class*="header_"],
-[class*="topicsPill"],
-[class*="bgScale_"],
-/* DM Profile Panel (right side) */
-[class*="profilePanel_"],
-[class*="profilePanel_"] [class*="body_"],
-[class*="profilePanel_"] [class*="scroller_"],
-[class*="profilePanel_"] [class*="userInfoSection_"],
-[class*="profilePanel_"] [class*="section_"],
-[class*="profilePanel_"] [class*="root_"],
-[class*="profilePanelScroller_"],
-[class*="userPanelOuter_"],
-[class*="userPanelInner_"],
-[class*="panelContent_"],
-.user-profile-sidebar,
-[class*="outer_"].user-profile-sidebar,
-[class*="outer_"][class*="user-profile-sidebar"],
-/* Chat input area themed background */
-[class*="themedBackground_"],
-[class*="scrollableContainer_"][class*="themedBackground_"] {
+
+/* Chat */
+[class^="chat_"],
+[class*=" chat_"],
+[class*="chatContent_"],
+[class*="searchResultsWrap_"],
+
+/* Friends / DM home */
+main[class*="container_"],
+[class*="container_"]:has(> [class*="tabBody_"]),
+[class*="tabBody_"],
+[class*="nowPlayingColumn_"],
+
+/* Members list */
+[class*="container_"]:has(> [class*="membersWrap_"]),
+[class*="membersWrap_"],
+[class*="membersWrap_"] [class*="members_"],
+[class*="membersWrap_"] [class*="member_"] {
     background: transparent !important;
+}
+
+/* Fade at the right edge of the header topic uses this variable */
+[class*="container_"][class*="themed_"] {
+    --__header-bar-background: transparent !important;
+}
+
+/* Fade above the chat input */
+[class*="formWithLoadedChatInput_"]::before {
+    display: none !important;
 }
 
 /* ============================================
    TITLEBAR
    ============================================ */
-[class*="titleBar"] {
+[class*="titleBar_"] {
     background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+}
+
+/* ============================================
+   SIDEBAR WRAPPER
+   Contains the server list AND the channel list.
+   Stays transparent so the panel alpha is not
+   applied twice.
+   ============================================ */
+[class*="sidebar_"][data-collapsed] {
+    background: transparent !important;
+}
+
+[class*="sidebar_"][data-collapsed]::after {
+    display: none !important;
 }
 
 /* ============================================
    SERVER LIST (Left)
    ============================================ */
-nav[class*="guilds"] {
+nav[class*="guilds_"] {
     background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
     border-right: var(--lucid-border) !important;
 }
 
-[class*="guilds"] [class*="listItem"] [class*="wrapper"] {
+nav[class*="guilds_"] [class*="blobContainer_"] {
     transition: var(--lucid-transition) !important;
 }
 
-[class*="guilds"] [class*="listItem"] [class*="wrapper"]:hover {
+nav[class*="guilds_"] [class*="blobContainer_"]:hover {
     transform: scale(1.05);
 }
 
-[class*="pill"] [class*="item"][style*="opacity: 1"] {
+/* Unread / selected pill */
+nav[class*="guilds_"] span[class*="item_"][class*="visible_"] {
     background-color: var(--lucid-accent) !important;
 }
 
 /* ============================================
    CHANNEL SIDEBAR
    ============================================ */
-[class*="sidebar_"] {
+[class*="sidebarList_"] {
     background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
     border-right: var(--lucid-border) !important;
 }
 
-[class*="sidebar_"]::after {
-    background: transparent !important;
-    display: none !important;
-}
-
-[class*="channel_"] [class*="link_"],
-[class*="containerDefault_"] [class*="link_"] {
+/* Server channels and threads */
+[class*="containerDefault_"] [class*="link_"],
+[class*="typeThread_"] [class*="link_"] {
     border-radius: var(--lucid-br) !important;
     transition: var(--lucid-transition) !important;
-    margin: 1px 8px !important;
 }
 
-[class*="channel_"] [class*="link_"]:hover,
-[class*="containerDefault_"] [class*="link_"]:hover {
+[class*="containerDefault_"] [class*="link_"]:hover,
+[class*="typeThread_"] [class*="link_"]:hover {
     background: rgba(var(--lucid-text), 0.06) !important;
 }
 
-[class*="modeSelected"] [class*="link_"] {
+/* Doubled attribute: must also win over the :hover rules above */
+[class*="modeSelected_"][class*="modeSelected_"] [class*="link_"] {
     background: rgba(var(--lucid-accent-rgb), 0.12) !important;
-    border: 1px solid rgba(var(--lucid-accent-rgb), 0.15) !important;
+    box-shadow: inset 0 0 0 1px rgba(var(--lucid-accent-rgb), 0.15) !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] {
+/* DM list: background sits on interactive_, not on link_ */
+[class*="privateChannels_"] [class*="interactive_"] {
     border-radius: var(--lucid-br) !important;
-    margin: 1px 8px !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="privateChannels_"] [class*="interactive_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+[class*="privateChannels_"] [class*="interactive_"][class*="interactiveSelected_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.12) !important;
+    box-shadow: inset 0 0 0 1px rgba(var(--lucid-accent-rgb), 0.15) !important;
+}
+
+/* ============================================
+   MEMBERS SIDEBAR (Right)
+   ============================================ */
+[class*="membersWrap_"] {
+    background: transparent !important;
+    border-left: var(--lucid-border) !important;
+}
+
+/* Parent container of membersWrap (brings its own border) */
+[class*="container_"]:has(> [class*="membersWrap_"]) {
+    background: transparent !important;
+    border-left: none !important;
+}
+
+[class*="membersWrap_"] [class*="members_"],
+[class*="membersWrap_"] [class*="member_"] {
+    background: transparent !important;
+}
+
+[class*="member_"] [class*="memberInner_"] {
+    border-radius: var(--lucid-br) !important;
+}
+
+/* ============================================
+   FRIENDS TAB & DM AREA
+   ============================================ */
+main[class*="container_"]:has(> [class*="tabBody_"]),
+[class*="tabBody_"],
+[class*="peopleColumn_"] {
+    background: transparent !important;
+}
+
+[class*="peopleListItem_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="peopleListItem_"]:hover,
+[class*="memberListItem_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+/* ============================================
+   ACTIVE NOW / NOW PLAYING SIDEBAR (DM Right)
+   ============================================ */
+[class*="nowPlayingColumn_"] {
+    background: transparent !important;
 }
 
 /* ============================================
@@ -322,27 +363,21 @@ nav[class*="guilds"] {
     border-radius: var(--lucid-br) !important;
 }
 
-/* Chat input area outer container */
-[class*="channelTextArea_"],
-[class*="themedBackground_"],
-[class*="scrollableContainer_"][class*="themedBackground_"],
-div[class*="scrollableContainer_"][class*="themedBackground_"],
-[class*="form_"] [class*="themedBackground_"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    --themed-background: transparent !important;
-}
-
 /* Remove Discord's default outlines/borders on chat area */
 [class*="channelTextArea_"],
 [class*="chatContent_"],
-[class*="form_"][class*="formWithLoaded"] {
+[class*="formWithLoadedChatInput_"] {
     outline: none !important;
     border: none !important;
 }
 
+/* Gradient strip above the chat input */
+[class*="formWithLoadedChatInput_"]::before {
+    display: none !important;
+}
+
 /* Topics/Summary pill bar */
-[class*="topicsPill"] {
+[class*="topicsPillContainer_"] {
     background: transparent !important;
     box-shadow: none !important;
     border: var(--lucid-border) !important;
@@ -352,11 +387,14 @@ div[class*="scrollableContainer_"][class*="themedBackground_"],
 /* Remove gradient overlays between chat and input */
 [class*="chatTypingGradient"],
 [class*="chatGradientBase_"] {
-    background: transparent !important;
     display: none !important;
 }
 
-/* Chat input box */
+/* Chat input box: the outer container stays clear, the inner one is the glass */
+[class*="channelTextArea_"] {
+    background: transparent !important;
+}
+
 [class*="channelTextArea_"] [class*="scrollableContainer_"] {
     background: rgba(var(--lucid-surface), 0.25) !important;
     border: var(--lucid-border) !important;
@@ -371,63 +409,109 @@ div[class*="scrollableContainer_"][class*="themedBackground_"],
 }
 
 /* ============================================
-   MEMBERS SIDEBAR (Right)
+   EMBEDS & CARDS
    ============================================ */
-[class*="membersWrap_"] {
+/* No border shorthand: the left edge carries the embed's own color */
+article[class*="embedFull_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    border-top-color: rgba(var(--lucid-text), 0.08) !important;
+    border-right-color: rgba(var(--lucid-text), 0.08) !important;
+    border-bottom-color: rgba(var(--lucid-text), 0.08) !important;
+    border-radius: var(--lucid-br) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+code.inline {
+    background: rgba(var(--lucid-surface), 0.5) !important;
+    border-radius: var(--lucid-br-sm) !important;
+    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
+}
+
+[class*="markup_"] pre {
+    background: rgba(var(--lucid-surface), 0.45) !important;
+    border: var(--lucid-border) !important;
+    border-radius: var(--lucid-br) !important;
+}
+
+/* The code element inside brings its own solid box */
+[class*="markup_"] pre code {
     background: transparent !important;
+    border: none !important;
+}
+
+/* ============================================
+   REACTIONS
+   ============================================ */
+[class*="reaction_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="reaction_"]:hover {
+    background: rgba(var(--lucid-text), 0.1) !important;
+    border-color: rgba(var(--lucid-text), 0.15) !important;
+}
+
+[class*="reaction_"][class*="reactionMe_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.12) !important;
+    border-color: rgba(var(--lucid-accent-rgb), 0.3) !important;
+}
+
+/* ============================================
+   THREAD SIDEBAR
+   ============================================ */
+[class*="chatLayerWrapper_"] > [class*="container_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
     border-left: var(--lucid-border) !important;
 }
 
-/* Parent container of membersWrap */
-[class*="container_"]:has(> [class*="membersWrap_"]) {
-    background: transparent !important;
+/* ============================================
+   CALL / VOICE
+   ============================================ */
+[class*="callContainer_"] {
+    background: rgba(var(--lucid-surface), 0.5) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
 }
 
-[class*="member_"] [class*="content_"] {
-    border-radius: var(--lucid-br) !important;
+/* ============================================
+   FORUM POSTS
+   ============================================ */
+[class*="forumPost_"] {
+    background: rgba(var(--lucid-surface), 0.25) !important;
     transition: var(--lucid-transition) !important;
 }
 
-/* ============================================
-   FRIENDS TAB & DM AREA
-   ============================================ */
-[class*="peopleListItem_"] {
-    border-radius: var(--lucid-br) !important;
-    transition: var(--lucid-transition) !important;
-}
-
-[class*="peopleListItem_"]:hover {
-    background: rgba(var(--lucid-text), 0.06) !important;
-}
-
-[class*="activityItem_"]:hover,
-[class*="memberListItem_"]:hover {
-    background: rgba(var(--lucid-text), 0.06) !important;
+[class*="forumPost_"]:hover {
+    background: rgba(var(--lucid-surface), 0.4) !important;
 }
 
 /* ============================================
-   ACTIVE NOW / NOW PLAYING SIDEBAR (DM Right)
+   MISC
    ============================================ */
-[class*="nowPlayingColumn_"] {
-    background: transparent !important;
+
+/* New messages bar */
+[class*="newMessagesBar_"] {
+    background: var(--lucid-accent) !important;
+    border-radius: 0 0 var(--lucid-br) var(--lucid-br) !important;
 }
 
-/* ============================================
-   USER PANEL (Bottom Left)
-   ============================================ */
-[class*="panels_"] {
-    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
-    border-top: var(--lucid-border) !important;
+[class*="divider_"][class*="isUnread_"] {
+    --divider-color: var(--lucid-accent) !important;
 }
 
-[class*="container_"][class*="yourAccount_"] {
-    background: transparent !important;
-}
-
-[class*="container_"][class*="rtcConnectionStatus_"] {
-    background: rgba(var(--lucid-surface), 0.2) !important;
-    border-radius: var(--lucid-br) !important;
-    border: var(--lucid-border) !important;
+/* Online status */
+rect[class*="pointerEvents_"][fill="#45a366" i],
+[class*="pointerEvents_"] rect[fill="#45a366" i] {
+    fill: #43d67c !important;
 }
 
 /* ============================================
@@ -453,55 +537,6 @@ div[class*="scrollableContainer_"][class*="themedBackground_"],
 }
 
 /* ============================================
-   MODALS & DIALOGS
-   ============================================ */
-[class*="modal_"],
-[class*="root_"][class*="fullscreenOnMobile_"],
-[class*="layer_"] [class*="focusLock_"] {
-    border-radius: var(--lucid-br-lg) !important;
-    overflow: hidden;
-}
-
-[class*="modal_"] [class*="content_"],
-[class*="modalContent_"] {
-    background: rgba(var(--lucid-surface), 0.65) !important;
-    backdrop-filter: var(--lucid-blur-heavy) !important;
-    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
-}
-
-[class*="backdrop_"] {
-    background: rgba(0, 0, 0, 0.6) !important;
-}
-
-/* ============================================
-   SETTINGS PANEL
-   ============================================ */
-[class*="standardSidebarView_"],
-[class*="contentRegion_"],
-[class*="sidebarRegion_"] {
-    background: rgba(var(--lucid-surface), 0.3) !important;
-}
-
-[class*="sidebarRegion_"] {
-    backdrop-filter: var(--lucid-blur-heavy) !important;
-    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
-}
-
-[class*="contentRegion_"] [class*="contentColumn_"] {
-    backdrop-filter: var(--lucid-blur-light) !important;
-    -webkit-backdrop-filter: var(--lucid-blur-light) !important;
-}
-
-[class*="side_"] [class*="item_"] {
-    border-radius: var(--lucid-br) !important;
-    transition: var(--lucid-transition) !important;
-}
-
-[class*="side_"] [class*="selected_"] {
-    background: rgba(var(--lucid-accent-rgb), 0.15) !important;
-}
-
-/* ============================================
    TOOLTIPS
    ============================================ */
 [class*="tooltip_"] {
@@ -511,19 +546,6 @@ div[class*="scrollableContainer_"][class*="themedBackground_"],
     border: var(--lucid-border) !important;
     border-radius: var(--lucid-br) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-}
-
-/* ============================================
-   POPOUTS (User profiles)
-   ============================================ */
-[class*="userPopoutOuter_"],
-[class*="userProfileOuter_"] {
-    background: rgba(var(--lucid-surface), 0.65) !important;
-    backdrop-filter: var(--lucid-blur-heavy) !important;
-    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
-    border: var(--lucid-border) !important;
-    border-radius: var(--lucid-br-lg) !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* ============================================
@@ -579,65 +601,12 @@ div[class*="scrollableContainer_"][class*="themedBackground_"],
     border-radius: var(--lucid-br-md) !important;
 }
 
-[class*="emojiPicker_"],
-[class*="contentWrapper_"][class*="picker_"] {
+[class*="emojiPicker_"] {
     background: rgba(var(--lucid-surface), 0.7) !important;
     backdrop-filter: var(--lucid-blur-heavy) !important;
     -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
     border: var(--lucid-border) !important;
     border-radius: var(--lucid-br-lg) !important;
-}
-
-/* ============================================
-   EMBEDS & CARDS
-   ============================================ */
-[class*="embedWrapper_"],
-article[class*="embed_"] {
-    background: rgba(var(--lucid-surface), 0.3) !important;
-    border: var(--lucid-border) !important;
-    border-radius: var(--lucid-br) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-}
-
-[class*="embedWrapper_"][style*="border-color"] {
-    border-left-width: 3px !important;
-}
-
-/* ============================================
-   CODE BLOCKS
-   ============================================ */
-code.inline {
-    background: rgba(var(--lucid-surface), 0.5) !important;
-    border-radius: var(--lucid-br-sm) !important;
-    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
-}
-
-[class*="codeBlockContent_"],
-[class*="markup_"] pre {
-    background: rgba(var(--lucid-surface), 0.45) !important;
-    border: var(--lucid-border) !important;
-    border-radius: var(--lucid-br) !important;
-}
-
-/* ============================================
-   REACTIONS
-   ============================================ */
-[class*="reaction_"] {
-    background: rgba(var(--lucid-surface), 0.3) !important;
-    border: 1px solid rgba(var(--lucid-text), 0.06) !important;
-    border-radius: var(--lucid-br) !important;
-    transition: var(--lucid-transition) !important;
-}
-
-[class*="reaction_"]:hover {
-    background: rgba(var(--lucid-text), 0.1) !important;
-    border-color: rgba(var(--lucid-text), 0.15) !important;
-}
-
-[class*="reaction_"][class*="reactionMe_"] {
-    background: rgba(var(--lucid-accent-rgb), 0.12) !important;
-    border-color: rgba(var(--lucid-accent-rgb), 0.3) !important;
 }
 
 /* ============================================
@@ -662,19 +631,6 @@ code.inline {
 }
 
 /* ============================================
-   THREAD SIDEBAR
-   ============================================ */
-[class*="container_"][class*="threadSidebarOpen_"],
-[class*="chatLayerWrapper_"] {
-    background: rgba(var(--lucid-surface), 0.3) !important;
-    backdrop-filter: var(--lucid-blur-heavy) !important;
-    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
-    border-left: var(--lucid-border) !important;
-    border-radius: var(--lucid-br-md) !important;
-    margin: 4px !important;
-}
-
-/* ============================================
    TOASTS / NOTIFICATIONS
    ============================================ */
 [class*="toast_"] {
@@ -687,53 +643,128 @@ code.inline {
 }
 
 /* ============================================
-   CALL / VOICE
+   MODALS & DIALOGS
    ============================================ */
-[class*="wrapper_"][class*="callContainer_"] {
-    background: rgba(var(--lucid-surface), 0.5) !important;
+/* Current modals carry a stable data attribute, older ones use root_/modal_ */
+[data-mana-component="modal"],
+[data-mana-component="layer-modal"],
+[class*="focusLock_"] > [class*="root_"],
+[class*="modal_"][class*="sizeSmall_"],
+[class*="modal_"][class*="sizeMedium_"],
+[class*="modal_"][class*="sizeLarge_"] {
+    background: rgba(var(--lucid-surface), 0.65) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+    border-radius: var(--lucid-br-lg) !important;
+}
+
+[data-mana-component="layer-modal"],
+[class*="focusLock_"] > [class*="root_"] {
+    overflow: hidden;
+}
+
+/* ============================================
+   SETTINGS PANEL
+   ============================================ */
+/* User settings (modal): the frosted glass sits on the modal itself */
+[data-mana-component="layer-modal"] > [class*="modalContent_"],
+[data-mana-component="layer-modal"] > [class*="modalContent_"] > [class*="modalContentInner_"] {
+    background: transparent !important;
+}
+
+[class*="sidebar_"]:has([data-settings-sidebar-item]) {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+}
+
+/* Fade below the fixed sidebar header uses a solid color */
+[class*="sidebar_"]:has([data-settings-sidebar-item]) [class*="fixedContent_"]::after {
+    display: none !important;
+}
+
+[data-settings-sidebar-item] > [class*="item_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[data-settings-sidebar-item] > [class*="item_"][class*="active_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.15) !important;
+}
+
+/* Full-screen settings view */
+[class*="standardSidebarView_"],
+[class*="standardSidebarView_"] [class*="contentRegion_"],
+[class*="standardSidebarView_"] [class*="sidebarRegion_"] {
+    background: rgba(var(--lucid-surface), 0.3) !important;
+}
+
+[class*="standardSidebarView_"] [class*="sidebarRegion_"] {
     backdrop-filter: var(--lucid-blur-heavy) !important;
     -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
 }
 
-/* ============================================
-   FORUM / THREAD CARDS
-   ============================================ */
-[class*="container_"][class*="clickable_"][class*="cardBase_"] {
-    background: rgba(var(--lucid-surface), 0.25) !important;
-    border: var(--lucid-border) !important;
-    border-radius: var(--lucid-br-md) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+[class*="standardSidebarView_"] [class*="contentColumn_"] {
+    backdrop-filter: var(--lucid-blur-light) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-light) !important;
+}
+
+[class*="side_"] > [class*="item_"] {
+    border-radius: var(--lucid-br) !important;
     transition: var(--lucid-transition) !important;
 }
 
-[class*="container_"][class*="clickable_"][class*="cardBase_"]:hover {
-    background: rgba(var(--lucid-surface), 0.4) !important;
-    border-color: rgba(var(--lucid-text), 0.2) !important;
+[class*="side_"] > [class*="item_"][class*="selected_"] {
+    background: rgba(var(--lucid-accent-rgb), 0.15) !important;
 }
 
 /* ============================================
-   MISC
+   DM PROFILE PANEL (Right)
    ============================================ */
-
-/* Unread bar */
-[class*="unreadBar_"] {
-    background: var(--lucid-accent) !important;
-    border-radius: 0 0 var(--lucid-br) var(--lucid-br) !important;
-}
-
-[class*="divider_"][class*="isUnread_"] {
-    --divider-color: var(--lucid-accent) !important;
-}
-
-/* Typing indicator */
-[class*="typing_"] {
+/* Profiles with a light custom theme use dark text, so they keep Discord's own background */
+[class*="outer_"].user-profile-sidebar:not(.custom-user-profile-theme.theme-light),
+[class*="outer_"].user-profile-sidebar:not(.custom-user-profile-theme.theme-light) > [class*="inner_"] {
     background: transparent !important;
 }
 
-/* Online status */
-[class*="pointerEvents_"] rect[fill="#23a559"] {
-    fill: #43d67c !important;
+/* ============================================
+   USER PANEL (Bottom Left)
+   ============================================ */
+[class*="panels_"] {
+    background: rgba(var(--lucid-surface), var(--lucid-panel-alpha)) !important;
+    border: var(--lucid-border) !important;
+}
+
+[class*="accountPopoutButtonWrapper_"] {
+    border-radius: var(--lucid-br) !important;
+    transition: var(--lucid-transition) !important;
+}
+
+[class*="accountPopoutButtonWrapper_"]:hover {
+    background: rgba(var(--lucid-text), 0.06) !important;
+}
+
+/* ============================================
+   POPOUTS (User profiles)
+   ============================================ */
+[class*="outer_"].user-profile-popout:not(.custom-user-profile-theme.theme-light),
+[class*="outer_"].user-profile-modal-v2:not(.custom-user-profile-theme.theme-light) {
+    background: rgba(var(--lucid-surface), 0.65) !important;
+    backdrop-filter: var(--lucid-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--lucid-blur-heavy) !important;
+}
+
+[class*="outer_"].user-profile-popout:not(.custom-user-profile-theme.theme-light) > [class*="inner_"],
+[class*="outer_"].user-profile-modal-v2:not(.custom-user-profile-theme.theme-light) > [class*="inner_"] {
+    background: transparent !important;
+}
+
+/* Discord draws the popout border with box-shadow; a real border would shrink the content */
+[class*="outer_"].user-profile-popout:not(.custom-profile-frame) {
+    border-radius: var(--lucid-br-lg) !important;
+    box-shadow: 0 0 0 1px rgba(var(--lucid-text), 0.08), 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+[class*="outer_"].user-profile-popout:not(.custom-profile-frame) > [class*="inner_"] {
+    border-radius: inherit !important;
 }
 
 /* ============================================
@@ -744,7 +775,9 @@ code.inline {
     to { opacity: 1; transform: translateY(0); }
 }
 
-[class*="userPopoutOuter_"],
-[class*="menu_"] {
-    animation: lucid-fade-in 200ms ease-out !important;
+@media (prefers-reduced-motion: no-preference) {
+    [class*="outer_"].user-profile-popout,
+    [class*="menu_"] {
+        animation: lucid-fade-in 200ms ease-out !important;
+    }
 }
