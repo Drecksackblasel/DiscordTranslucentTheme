@@ -18,6 +18,8 @@ A glassmorphism (frosted glass) CSS theme for [Legcord](https://github.com/Legco
 
 ## Installation
 
+Legcord's data folder is `~/.config/legcord/` on Linux and `%APPDATA%\legcord\` on Windows. The steps below use the Linux path; on Windows, use the same subfolders.
+
 1. Copy `lucid-discord.css` to `~/.config/legcord/themes/`
 2. Place your wallpaper image as `wallpaper.png` in `~/.config/legcord/userAssets/`
 3. Restart Legcord. It imports the file into its own folder (`themes/Lucid-BD/`) and removes the loose copy
@@ -37,6 +39,12 @@ Edit the CSS variables at the top of `lucid-discord.css`:
 | `--lucid-bg-blur` | `12px` | Background blur amount |
 | `--lucid-bg-brightness` | `0.55` | Background brightness |
 | `--lucid-surface` | `15, 20, 30` | Base surface color (RGB) |
+
+## Troubleshooting
+
+- **Theme does not show up:** check that **Lucid** is enabled in Legcord's theme settings, then restart Legcord.
+- **No wallpaper:** the file must be named exactly `wallpaper.png` and be in `userAssets/`.
+- **Gray areas or missing effects:** Discord changes its class and variable names from time to time, so the theme may need an update.
 
 ## Using a Web Image
 
